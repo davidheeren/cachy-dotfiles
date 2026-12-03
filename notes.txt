@@ -1,0 +1,5 @@
+
+chsh to /bin/zsh
+
+# for dual boot correct time. https://itsfoss.com/wrong-time-dual-boot
+timedatectl set-local-rtc 1
