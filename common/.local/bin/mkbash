@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+if [[ -z "$1" ]]; then
+    echo "Empty path"
+    exit 1
+fi
+
+path="$1"
+
+echo "#!/usr/bin/env bash" > "$path"
+chmod +x "$path"
+nvim "$path"

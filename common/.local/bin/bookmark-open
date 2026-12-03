@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+BOOKMARKS="$HOME/Documents/bookmarks.txt"
+
+if [[ ! -f "$BOOKMARKS" ]]; then
+    echo "$BOOKMARKS does not exist" >&2
+    exit 1
+fi
+
+# Skip comments and blank (or whitespace-only) lines, then pick one
+BOOKMARK=$(grep -v -E '^[[:space:]]*(#|$)' "$BOOKMARKS" | noctalia dmenu -p "Bookmark")
+
+# Cancelled, or typed text that isn't a bookmark (no pipe separator)
+if [[ -z "$BOOKMARK" ]]; then
+    exit
+fi
+
+# Second column
+URL=$(awk -F "|" '{print $2}' <<< "$BOOKMARK")
+# Strip leading whitespace
+URL="${URL#"${URL%%[![:space:]]*}"}"
+# Strip trailing whitespace
+URL="${URL%"${URL##*[![:space:]]}"}"
+
+[[ -n "$URL" ]] || exit
+
+# Desktop entries (%u) turn scheme-less args into file:// paths, so:
+# - local paths (~ or /) are passed as-is (with ~ expanded) and become file://
+# - anything else without a scheme gets https://
+if [[ "$URL" == "~"* ]]; then
+    URL="$HOME${URL:1}"
+elif [[ "$URL" != /* && "$URL" != *://* ]]; then
+    URL="https://$URL"
+fi
+
+# Launch the default browser's desktop entry
+BROWSER=$(xdg-settings get default-web-browser)
+if [[ -z "$BROWSER" ]]; then
+    echo "No default web browser set" >&2
+    exit 1
+fi
+
+uwsm app -t service -- "$BROWSER" "$URL"

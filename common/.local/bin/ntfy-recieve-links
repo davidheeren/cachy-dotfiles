@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# run ntfy sub links ~/.local/bin/ntfy-recieve-links
+# add default-host: "" to .config/ntfy/client.yml
+# this isn't the most secure, but I trust anyone on my home server and I see the link before opening it
+# at least checking against a regex gets rid of some attacks or accident link sends
+
+# Source - https://stackoverflow.com/a/3184819
+regex='(https?)://[-[:alnum:]\+&@#/%?=~_|!:,.;]+'
+
+title="$t"
+link=$(echo "$m" | jq -r '.link')
+
+if [[ ! "$link" =~ $regex ]]; then 
+    notify-send "URL is not valid" "$link"
+    exit
+fi
+
+action=$(notify-send "$title" "$link" -A "open=Open")
+
+BROWSER=$(xdg-settings get default-web-browser)
+if [[ -z "$BROWSER" ]]; then
+    echo "No default web browser set" >&2
+    exit 1
+fi
+
+if [[ "$action" == "open" ]]; then
+    uwsm app -t service -- "$BROWSER" "$link"
+fi

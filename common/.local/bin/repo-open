@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+cache="$HOME/.cache/repo-links.txt"
+owners=(davidheeren AetherIsles)
+
+# get links from cache, update cache in the background
+# if no cache force refresh first
+
+refresh() {
+    tmp=$(mktemp)
+    local owner
+    for owner in "${owners[@]}"; do
+        gh repo list "$owner" --limit 1000 --json url -q '.[].url' >> "$tmp"
+    done
+    if [[ -n $(cat "$tmp") ]]; then
+        mv "$tmp" "$cache"
+    fi
+
+}
+
+if [[ -f "$cache" ]]; then
+    urls=$(cat "$cache")
+    refresh &
+else
+    refresh
+    urls=$(cat "$cache")
+fi
+
+BROWSER=$(xdg-settings get default-web-browser)
+if [[ -z "$BROWSER" ]]; then
+    echo "No default web browser set" >&2
+    exit 1
+fi
+
+url=$(echo "$urls" | noctalia dmenu -p "Repository")
+if [[ -n "$url" ]]; then
+    uwsm app -t service -- "$BROWSER" "$url"
+fi
+
+wait
