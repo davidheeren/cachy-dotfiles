@@ -2,17 +2,20 @@
 ui_scale = 1.20
 
 [bar.default]
-center = [ "workspaces", "spacer_1", "active_window" ]
+background_opacity = 0.8
+capsule_thickness = 0.75
+center = [ "clock" ]
 concave_edge_corners = true
 end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "session" ]
+font_scale = 0.99
 margin_edge = 0
-margin_ends = 0
+margin_ends = 8
 radius_bottom_left = 12
 radius_bottom_right = 12
 radius_top_left = 0
 radius_top_right = 0
 scale = 1.10
-start = [ "clock", "spacer_1", "group:g1" ]
+start = [ "workspaces", "group:g1" ]
 thickness = 35
 
     [[bar.default.capsule_group]]
@@ -141,3 +144,76 @@ capsule_fill = "on_primary"
 inactive_pill_size = 1.0
 pill_scale = 1
 show_labels = true
+
+[keybinds]
+down = [ "Down", "Ctrl+n" ]
+up = [ "Up", "Ctrl+p" ]
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.25
+grace_period_seconds = 5
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-widget-0000000000000001" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1024.0
+    cy = 994.0
+    output = "DP-2"
+    placement_height = 1152.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 208.0
+    box_width = 512.0
+    cx = 1024.0
+    cy = 272.0
+    output = "DP-2"
+    placement_height = 1152.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background_opacity = 0.5
+        format = "{:%I:%M %p}"
+
+[nightlight]
+enabled = true
+force = true
+temperature_day = 6400
+
+[weather]
+unit = "imperial"

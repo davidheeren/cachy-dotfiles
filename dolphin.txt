@@ -1,0 +1,8 @@
+use QT_WIDGETS_RHI=1 env variable to avoid stuttering on dolphin load
+
+systemctl --user edit plasma-dolphin.service
+[Service]
+Environment=QT_WIDGETS_RHI=1
+
+cp /usr/share/applications/org.kde.dolphin.desktop ~/.local/share/applications
+Exec=env QT_WIDGETS_RHI=1 dolphin %u
