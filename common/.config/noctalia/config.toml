@@ -1,6 +1,9 @@
 [accessibility]
 ui_scale = 1.20
 
+[brightness]
+enable_ddcutil = true
+
 [bar.default]
 background_opacity = 0.8
 center = [ "clock" ]
@@ -34,6 +37,7 @@ settings_show_advanced = true
     open_near_click_control_center = true
     session_placement = "floating"
     session_position = "center"
+    transparency_mode = "glass"
 
     [shell.screenshot]
     copy_to_clipboard = false
