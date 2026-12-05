@@ -8,6 +8,7 @@ require("config.inputs")
 require("config.binds")
 require("config.extra-binds")
 require("config.misc")
+require("config.extra-misc")
 require("config.monitors")
 require("config.windowrules")
 
