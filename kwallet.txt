@@ -1,0 +1,12 @@
+https://wiki.archlinux.org/title/KDE_Wallet
+
+use blank password for default ring because we encrypt file system with luks
+
+# package
+kwalletmanager
+
+# auto unlock key ring
+# ~/.local/share/dbus-1/services/org.freedesktop.secrets.service
+[D-BUS Service]
+Name=org.freedesktop.secrets
+Exec=/usr/bin/ksecretd
