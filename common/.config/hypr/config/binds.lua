@@ -32,8 +32,8 @@ hl.bind(mainMod .. " + Down", hl.dsp.window.move({ direction = "d" }), { descrip
 -- hl.bind(mainMod .. " + DELETE", hl.dsp.workspace.toggle_special("magic"), { description = "Toggle magic workspace" })
 -- hl.bind(mainMod .. " + SHIFT + DELETE", hl.dsp.window.move({ workspace = "special:magic" }), { description = "Move window to magic workspace" })
 -- Minimize
-hl.bind(mainMod .. " + DELETE", hl.dsp.exec_cmd(noctCall .. "plugin fr4j4/hyprland-minimize:service all minimize"), { description = "Minimize current window" })
-hl.bind(mainMod .. " + SHIFT + DELETE", hl.dsp.exec_cmd(noctCall .. "panel-toggle fr4j4/hyprland-minimize:list"), { description = "List minimzed windows" })
+hl.bind(mainMod .. " + SHIFT + Delete", hl.dsp.exec_cmd(noctCall .. "plugin fr4j4/hyprland-minimize:service all minimize"), { description = "Minimize current window" })
+hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd(noctCall .. "panel-toggle fr4j4/hyprland-minimize:list"), { description = "List minimzed windows" })
 -- Move & Resize with mouse
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { description = "Move window position with mouse" })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { description = "Resize window with mouse" })
