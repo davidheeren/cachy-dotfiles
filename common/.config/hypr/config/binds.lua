@@ -23,6 +23,8 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }), { description = "Change workspace to " .. i })
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }), { description = "Move window to workspace " .. i })
 end
+hl.bind(mainMod .. " + " .. "G", hl.dsp.focus({ workspace = gamingWorkspace }), { description = "Change workspace to gaming" })
+hl.bind(mainMod .. " + SHIFT + " .. "G", hl.dsp.window.move({ workspace = gamingWorkspace }), { description = "Move window to gaming workspace " })
 hl.bind(mainMod .. " + Up", hl.dsp.window.move({ direction = "u" }), { description = "Move window up" })
 hl.bind(mainMod .. " + Right", hl.dsp.window.move({ direction = "r" }), { description = "Move window right" })
 hl.bind(mainMod .. " + Left", hl.dsp.window.move({ direction = "l" }), { description = "Move window left" })

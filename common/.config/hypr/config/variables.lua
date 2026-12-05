@@ -11,3 +11,5 @@ MUSIC        = "spotify-launcher"
 mainMod      = "SUPER"
 noctCall     = "noctalia msg "
 launchPrefix = "uwsm app -- " -- if you are not using UWSM, make this empty (e.g. "")
+
+gamingWorkspace = "name:gaming"
