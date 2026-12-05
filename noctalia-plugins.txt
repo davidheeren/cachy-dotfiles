@@ -1,3 +1,0 @@
-noctalia msg plugins enable kenn/keybind-cheatsheet
-noctalia msg plugins enable profidev/hypr-screen-mirror
-noctalia msg plugins enable fr4j4/hyprland-minimize

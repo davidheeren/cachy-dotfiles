@@ -1,6 +1,9 @@
 [accessibility]
 ui_scale = 1.20
 
+[plugins]
+enabled = [ "kenn/keybind-cheatsheet", "profidev/hypr-screen-mirror", "fr4j4/hyprland-minimize" ]
+
 [bar.default]
 background_opacity = 0.8
 center = [ "clock" ]
