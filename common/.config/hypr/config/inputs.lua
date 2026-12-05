@@ -7,6 +7,7 @@ hl.config({
         repeat_rate        = 35,
         repeat_delay       = 200,
         numlock_by_default = true,
+        natural_scroll = true
     },
     cursor = {
         -- Uncomment the section below to enable software cursors; this can help with cursor display or behavior issues
