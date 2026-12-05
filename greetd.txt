@@ -1,0 +1,8 @@
+# /etc/greetd/config.toml
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+
+[initial_session]
+command = "uwsm start hyprland.desktop"
+user = "david"
