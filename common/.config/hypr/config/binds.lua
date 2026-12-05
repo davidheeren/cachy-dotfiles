@@ -5,7 +5,7 @@
 -- Window manipulation
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(), { description = "Toggle fullscreen" })
 -- hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }))
 -- hl.bind(mainMod .. " + J",           hl.dsp.layout("togglesplit"))
 
@@ -20,7 +20,7 @@ hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher"))
 -- Move active window around workspaces & monitors
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }), { description = "Move to workspace " .. i })
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }), { description = "Change workspace to " .. i })
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }), { description = "Move window to workspace " .. i })
 end
 hl.bind(mainMod .. " + Up", hl.dsp.window.move({ direction = "u" }))
@@ -68,6 +68,7 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/.local/bin/bookmark-open"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.local/bin/repo-open"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(noctCall .. "mic-mute"))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd(noctCall .. "panel-toggle kenn/keybind-cheatsheet:cheatsheet"), { description = "Show keybinds" })
 hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
