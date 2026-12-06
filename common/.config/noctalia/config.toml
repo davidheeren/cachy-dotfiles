@@ -8,7 +8,7 @@ enabled = [ "kenn/keybind-cheatsheet", "profidev/hypr-screen-mirror", "fr4j4/hyp
 background_opacity = 0.8
 center = [ "clock" ]
 concave_edge_corners = true
-end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "session" ]
+end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "battery", "session" ]
 margin_edge = 0
 margin_ends = 8
 radius_bottom_left = 12
@@ -125,6 +125,10 @@ capsule_fill = "on_secondary"
 
 [widget.volume]
 color = "secondary"
+
+[widget.battery]
+color = "secondary"
+display_mode = "graphic"
 
 [widget.workspaces]
 active_pill_size = 1.5
