@@ -1,4 +1,9 @@
-use QT_WIDGETS_RHI=1 env variable to avoid stuttering on dolphin load
+# Dolphin
+
+## Package for smb mounting
+kio-fuse
+
+## Use QT_WIDGETS_RHI=1 env variable to avoid stuttering on dolphin load
 
 systemctl --user edit plasma-dolphin.service
 [Service]
