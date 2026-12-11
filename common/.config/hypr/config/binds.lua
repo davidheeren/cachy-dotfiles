@@ -108,6 +108,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a -n"), { description = "Pick color from screen" })
 hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"), { description = "Take screenshot" })
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-region"), { description = "Take selection screenshot" })
+hl.bind("ALT + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-region --no-save-to-file --pipe-to-command --pipe-command 'tesseract stdin stdout | wl-copy'"), { description = "Screen selection to copy text" })
 
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"), { description = "Choose wallpaper" })
