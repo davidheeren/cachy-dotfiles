@@ -75,6 +75,12 @@ settings_show_advanced = true
 [system.monitor]
 gpu_poll_seconds = 2
 
+[notification]
+border_color = "secondary"
+
+[osd.kinds]
+media = false
+
 [theme]
 mode = "dark"
 source = "builtin"
