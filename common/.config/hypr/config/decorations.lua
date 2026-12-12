@@ -6,7 +6,7 @@ hl.config({
         gaps_out = 8,
         border_size = 2,
         extend_border_grab_area = 10,
-        resize_on_border = true,
+        resize_on_border = false,
     },
     decoration = {
         dim_special = 0.3,
