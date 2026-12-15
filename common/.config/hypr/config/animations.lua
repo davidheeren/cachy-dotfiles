@@ -28,4 +28,4 @@ hl.animation({
     style = "slidefadevert 100%",
 })
 hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "linear" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 24, bezier = "linear", style = "loop" })
+hl.animation({ leaf = "borderangle", enabled = false, speed = 24, bezier = "linear", style = "loop" }) -- better battery life
