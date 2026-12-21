@@ -23,8 +23,8 @@ hl.config({
 })
 
 -- Warp cursor to new windows that took focus (refocusing triggers the same warp as focus keybinds)
-hl.on("window.open", function(window)
-    if window.active then
-        hl.dispatch(hl.dsp.focus({ window = "address:" .. window.address }))
-    end
-end)
+-- hl.on("window.open", function(window)
+--     if window.active then
+--         hl.dispatch(hl.dsp.focus({ window = "address:" .. window.address }))
+--     end
+-- end)
